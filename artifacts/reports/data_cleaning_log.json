@@ -1,0 +1,94 @@
+{
+  "complaints_summary": {
+    "initial_rows": 30000,
+    "initial_cols": 16,
+    "final_rows": 30000,
+    "final_cols": 20,
+    "train_rows_2021_2022": 16508,
+    "test_rows_2023": 13492,
+    "nulls_remaining": 0,
+    "duplicate_ids_remaining": 0,
+    "duplicate_narratives_remaining": 194,
+    "product_group_counts": {
+      "Credit reporting": 19322,
+      "Debt collection": 3160,
+      "Credit or prepaid card": 2285,
+      "Bank account": 1956,
+      "Loans and other": 1263,
+      "Mortgage": 1190,
+      "Money transfer": 824
+    },
+    "overall_relief_rate": 0.2997
+  },
+  "complaints_fixes": [
+    {
+      "step": "Deduplication check",
+      "detail": "Checked complaint_id duplicates (0) and narrative duplicates (0); removed any duplicates found.",
+      "reason": "Prevent duplicate cases from skewing counts, train/test splits, or similarity search.",
+      "rows_affected": 0
+    },
+    {
+      "step": "Drop constant column(s)",
+      "detail": "Dropped ['submitted_via'] (single unique value 'Web' across all 30,000 rows).",
+      "reason": "Zero-variance columns provide no signal for EDA, ML, or NLP.",
+      "rows_affected": 0
+    },
+    {
+      "step": "Parse dates & add temporal split",
+      "detail": "Standardized date_received to ISO YYYY-MM-DD (0 invalid). Added year, month, day_of_week, and split (train 2021-2022: 16,508; test 2023: 13,492).",
+      "reason": "Relief rate shifts sharply over time (13% -> 31% -> 37%); a strict time split prevents future leakage.",
+      "rows_affected": 30000
+    },
+    {
+      "step": "Normalize whitespace in text fields",
+      "detail": "Trimmed and collapsed repeated whitespace across categorical fields and narrative (16,693 narratives normalized). Raw exact narrative duplicates=0; after whitespace collapsing, 194 distinct complaint_ids share identical text (e.g., same consumer letter filed to multiple credit bureaus) and were retained to preserve all 30,000 complaint records.",
+      "reason": "Avoid inconsistent token/category splits while keeping CFPB XXXX masking and distinct complaint outcomes intact.",
+      "rows_affected": 16693
+    },
+    {
+      "step": "Map 14 products to 7 product groups",
+      "detail": "Created canonical product_group column covering all 7 groups with 0 unmapped values.",
+      "reason": "Consolidates renamed CFPB labels and small loan categories per specification.",
+      "rows_affected": 30000
+    },
+    {
+      "step": "Fill missing categorical values",
+      "detail": "Replaced missing/blank values with explicit placeholders: {'sub_issue': 2418, 'state': 118, 'tags': 26354, 'company_public_response': 13960}.",
+      "reason": "Keeps rows usable for SQL grouping, EDA, and ML categorical encoders without dropping legitimate complaints.",
+      "rows_affected": 42850
+    },
+    {
+      "step": "Validate target & narrative word count",
+      "detail": "Verified relief matches company_response (0 mismatches). Aligned narrative_words to whitespace-normalized token count (0 rows updated).",
+      "reason": "Ensures exact label integrity and consistent text-length features.",
+      "rows_affected": 0
+    },
+    {
+      "step": "Tag post-response leakage columns",
+      "detail": "Retained ['company_response', 'company_public_response', 'timely_response'] in SQL/cleaned table ONLY for outcome display, EDA leakage verification, and auditing. Strictly banned from ML/DL feature matrices.",
+      "reason": "company_response defines the target; company_public_response and timely_response are filled after the reply.",
+      "rows_affected": 0
+    }
+  ],
+  "regulations_summary": {
+    "initial_rows": 136,
+    "final_rows": 136,
+    "by_regulation": {
+      "Regulation E": 27,
+      "Regulation F": 15,
+      "Regulation V": 36,
+      "Regulation Z": 58
+    },
+    "total_words": 207720,
+    "min_words": 13,
+    "max_words": 11547
+  },
+  "regulations_fixes": [
+    {
+      "step": "Normalize regulations text & check uniqueness",
+      "detail": "Loaded 136 regulation sections, deduplicated (0 duplicates), normalized whitespace on 0 sections, and computed word_count.",
+      "reason": "Provides clean, deduplicated chunks and metadata for SQL lookups and FAISS RAG indexing.",
+      "rows_affected": 0
+    }
+  ]
+}

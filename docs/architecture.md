@@ -43,8 +43,8 @@ relief     complaint   regulations cases         (SELECT only)
 
 | Phase | Scope | Rubric Weight / Target | Status |
 |---|---|---|---|
-| 1 | Project structure, constants, docs, dataset inspection script | Setup | In progress |
-| 2 | Data cleaning, SQL loading, EDA (5+ findings with charts) | Data cleaning 10%, EDA 10% | Pending |
+| 1 | Project structure, constants, docs, dataset inspection script | Setup | Complete |
+| 2 | Data cleaning, SQL loading, EDA (7 findings with charts) | Data cleaning 10%, EDA 10% | Complete |
 | 3 | Relief prediction (time split, no leakage, SHAP, MLflow) | 20% (ROC-AUC >= 0.70) | Pending |
 | 4 | Complaint classifier (TF-IDF vs LSTM vs DistilBERT) | 15% (macro-F1 >= 0.75) | Pending |
 | 5 | Regulation RAG (FAISS, Precision@3 on 10 Appendix Qs) | Part of RAG 15% (>= 8/10) | Pending |

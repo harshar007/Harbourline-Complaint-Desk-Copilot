@@ -4,35 +4,23 @@ AI-powered banking complaint triage and compliance assistant built around the HC
 
 ## Current Status
 
-- **Phase 1 — Project structure and dataset inspection:** Scaffolded and verified.
-  - Note: Raw datasets (`complaints_sample.parquet` and `regulations.jsonl`) are **not yet placed** in `data/raw/`. No synthetic data is generated in their place.
-- **Phases 2–12:** Planned (not yet implemented).
+- **Phase 1 — Project structure and dataset inspection:** Complete (`8/8` unit tests passed; real datasets verified: `30,000 × 16` complaints and `136` regulation sections).
+- **Phase 2 — Data cleaning, SQL loading, and EDA:** Complete (`complaints_cleaned.parquet`, `regulations_cleaned.jsonl`, SQLite `harbourline.db`, cleaning report, and 7 EDA charts/findings).
+- **Phases 3–12:** Planned (not yet implemented).
 
-See [docs/architecture.md](docs/architecture.md) for the full 12-phase plan and [docs/data_dictionary.md](docs/data_dictionary.md) for the schema, leakage rules, and 7-group taxonomy.
+See [docs/architecture.md](docs/architecture.md) for the full 12-phase plan, [docs/data_dictionary.md](docs/data_dictionary.md) for the schema/leakage rules, [docs/data_cleaning_report.md](docs/data_cleaning_report.md) for every cleaning fix, and [docs/eda_findings.md](docs/eda_findings.md) for all 7 EDA findings with charts.
 
-## Datasets Setup
-
-Download the official dataset archive linked in `HCL_GUVI_Harbourline_Final_Project.pdf` (page 8):
-- https://drive.google.com/file/d/1tCWFq0pwMvCcAHmqbVwT9-OVSJNbCdVO/view?usp=sharing
-
-Extract both files into `data/raw/`:
-- `data/raw/complaints_sample.parquet` (30,000 rows, 16 columns, 2021–2023)
-- `data/raw/regulations.jsonl` (136 sections across Regulations E, Z, F, and V)
-
-Then run the Phase 1 inspection script:
+## Quick Commands
 
 ```powershell
-# Using Python 3.12 (via uv)
-uv venv --python 3.12
-.\.venv\Scripts\Activate.ps1
-uv pip install pandas pyarrow
-python scripts/inspect_datasets.py
-```
+# Re-run Phase 1 & 2 pipeline
+.venv\Scripts\python.exe scripts/inspect_datasets.py --report-out artifacts/reports/dataset_inspection.json
+.venv\Scripts\python.exe scripts/prepare_data.py
+.venv\Scripts\python.exe scripts/initialize_database.py
+.venv\Scripts\python.exe scripts/run_eda.py
 
-## Phase 1 Quick Test
-
-```powershell
-python3.12 -m unittest discover -s backend/tests/unit -v
+# Run test suite
+.venv\Scripts\python.exe -m pytest backend/tests/unit -v
 ```
 
 ## Project Structure

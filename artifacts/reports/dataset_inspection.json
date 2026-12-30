@@ -1,0 +1,146 @@
+{
+  "regulations": {
+    "path": "P:\\Harbourline Complaint Desk Copilot\\data\\raw\\regulations.jsonl",
+    "rows": 136,
+    "expected_rows": 136,
+    "columns": [
+      "heading",
+      "part",
+      "regulation",
+      "section",
+      "text"
+    ],
+    "missing_columns": [],
+    "extra_columns": [],
+    "malformed_lines": 0,
+    "regulation_counts": {
+      "Regulation E": 27,
+      "Regulation F": 15,
+      "Regulation V": 36,
+      "Regulation Z": 58
+    },
+    "expected_regulation_counts": {
+      "Regulation E": 27,
+      "Regulation Z": 58,
+      "Regulation F": 15,
+      "Regulation V": 36
+    },
+    "duplicate_sections": 0,
+    "empty_texts": 0,
+    "word_count_min": 13,
+    "word_count_max": 11547,
+    "checks": {
+      "row_count_matches": true,
+      "no_malformed_lines": true,
+      "no_missing_columns": true,
+      "regulation_counts_match": true,
+      "no_duplicate_sections": true,
+      "no_empty_texts": true
+    },
+    "passed": true
+  },
+  "complaints": {
+    "path": "P:\\Harbourline Complaint Desk Copilot\\data\\raw\\complaints_sample.parquet",
+    "rows": 30000,
+    "expected_rows": 30000,
+    "columns_count": 16,
+    "expected_columns_count": 16,
+    "columns": [
+      "date_received",
+      "product",
+      "sub_product",
+      "issue",
+      "sub_issue",
+      "narrative",
+      "company_public_response",
+      "company",
+      "state",
+      "tags",
+      "submitted_via",
+      "company_response",
+      "timely_response",
+      "complaint_id",
+      "relief",
+      "narrative_words"
+    ],
+    "missing_columns": [],
+    "extra_columns": [],
+    "null_counts": {
+      "date_received": 0,
+      "product": 0,
+      "sub_product": 0,
+      "issue": 0,
+      "sub_issue": 2418,
+      "narrative": 0,
+      "company_public_response": 13960,
+      "company": 0,
+      "state": 118,
+      "tags": 26354,
+      "submitted_via": 0,
+      "company_response": 0,
+      "timely_response": 0,
+      "complaint_id": 0,
+      "relief": 0,
+      "narrative_words": 0
+    },
+    "duplicate_complaint_ids": 0,
+    "duplicate_narratives": 0,
+    "date_range": {
+      "min": "2021-01-01",
+      "max": "2023-12-31"
+    },
+    "overall_relief_rate": 0.2997,
+    "by_year": {
+      "2021": {
+        "complaints": 6233,
+        "relief_rate": 0.13
+      },
+      "2022": {
+        "complaints": 10275,
+        "relief_rate": 0.308
+      },
+      "2023": {
+        "complaints": 13492,
+        "relief_rate": 0.3718
+      }
+    },
+    "unique_products_count": 14,
+    "unmapped_products": [],
+    "product_group_counts": {
+      "Credit reporting": 19322,
+      "Debt collection": 3160,
+      "Credit or prepaid card": 2285,
+      "Bank account": 1956,
+      "Loans and other": 1263,
+      "Mortgage": 1190,
+      "Money transfer": 824
+    },
+    "constant_columns_to_drop": {
+      "submitted_via": {
+        "unique_count": 1,
+        "sample_values": [
+          "Web"
+        ]
+      }
+    },
+    "leakage_columns_present_excluded_from_model": [
+      "company_response",
+      "company_public_response",
+      "timely_response"
+    ],
+    "narrative_words_stats": {
+      "min": 3,
+      "median": 126.0,
+      "p95": 550.0,
+      "max": 5687
+    },
+    "checks": {
+      "row_count_matches": true,
+      "col_count_matches": true,
+      "no_missing_columns": true,
+      "no_duplicate_ids": true,
+      "all_products_mapped": true
+    },
+    "passed": true
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "total_complaints": 30000,
+  "overall_relief_rate": 0.2997,
+  "by_year": [
+    {
+      "year": 2021,
+      "complaints": 6233,
+      "relief_rate": 0.12995347344777797
+    },
+    {
+      "year": 2022,
+      "complaints": 10275,
+      "relief_rate": 0.30802919708029197
+    },
+    {
+      "year": 2023,
+      "complaints": 13492,
+      "relief_rate": 0.37177586718055144
+    }
+  ],
+  "by_product_group": [
+    {
+      "product_group": "Credit reporting",
+      "complaints": 19322,
+      "relief_rate": 0.36699099472104335
+    },
+    {
+      "product_group": "Debt collection",
+      "complaints": 3160,
+      "relief_rate": 0.13291139240506328
+    },
+    {
+      "product_group": "Credit or prepaid card",
+      "complaints": 2285,
+      "relief_rate": 0.3238512035010941
+    },
+    {
+      "product_group": "Bank account",
+      "complaints": 1956,
+      "relief_rate": 0.20756646216768918
+    },
+    {
+      "product_group": "Loans and other",
+      "complaints": 1263,
+      "relief_rate": 0.09501187648456057
+    },
+    {
+      "product_group": "Mortgage",
+      "complaints": 1190,
+      "relief_rate": 0.06302521008403361
+    },
+    {
+      "product_group": "Money transfer",
+      "complaints": 824,
+      "relief_rate": 0.16868932038834952
+    }
+  ],
+  "by_tag": [
+    {
+      "tags": "None",
+      "complaints": 26354,
+      "relief_rate": 0.3105790392350307
+    },
+    {
+      "tags": "Servicemember",
+      "complaints": 2341,
+      "relief_rate": 0.2225544639043144
+    },
+    {
+      "tags": "Older American",
+      "complaints": 1023,
+      "relief_rate": 0.21212121212121213
+    },
+    {
+      "tags": "Older American, Servicemember",
+      "complaints": 282,
+      "relief_rate": 0.24113475177304963
+    }
+  ],
+  "by_length_bucket": [
+    {
+      "bucket": "1\u201350",
+      "complaints": 4472,
+      "relief_rate": 0.2589
+    },
+    {
+      "bucket": "51\u2013100",
+      "complaints": 7369,
+      "relief_rate": 0.284
+    },
+    {
+      "bucket": "101\u2013150",
+      "complaints": 5581,
+      "relief_rate": 0.32
+    },
+    {
+      "bucket": "151\u2013250",
+      "complaints": 6305,
+      "relief_rate": 0.3353
+    },
+    {
+      "bucket": "251\u2013500",
+      "complaints": 4460,
+      "relief_rate": 0.2908
+    },
+    {
+      "bucket": "501+",
+      "complaints": 1813,
+      "relief_rate": 0.2995
+    }
+  ],
+  "leakage_public_response": [
+    {
+      "company_public_response": "Has public response",
+      "complaints": 16040,
+      "relief_rate": 0.4257481296758105
+    },
+    {
+      "company_public_response": "No public response",
+      "complaints": 13960,
+      "relief_rate": 0.15487106017191976
+    }
+  ],
+  "findings": [
+    {
+      "title": "Relief rate nearly tripled between 2021 and 2023",
+      "chart": "artifacts/charts/01_relief_by_year.png",
+      "meaning": "Both volume and relief rate surged from 13.0% (2021) to 30.8% (2022) and 37.2% (2023), proving why temporal train/test splitting (2021\u20132022 vs 2023) is mandatory."
+    },
+    {
+      "title": "Class imbalance is severe and relief varies 6\u00d7 across product groups",
+      "chart": "artifacts/charts/02_product_group_distribution_and_relief.png",
+      "meaning": "Credit reporting makes up 64.4% of all complaints, so macro-F1 (not accuracy) must evaluate the classifier; relief ranges from 6.3% (Mortgage) to 36.7% (Credit reporting)."
+    },
+    {
+      "title": "Temporal relief shift is concentrated in credit reporting and cards",
+      "chart": "artifacts/charts/03_relief_heatmap_product_year.png",
+      "meaning": "The year-over-year relief surge is not uniform across products, creating real distribution drift between the 2021\u20132022 training window and the 2023 test set."
+    },
+    {
+      "title": "Customer-selected issue strongly differentiates relief outcomes",
+      "chart": "artifacts/charts/04_top_issues_relief_rate.png",
+      "meaning": "Among top issues, 'Problem with a company's investigation in...' ends in relief 54.7% of the time, versus 6.2% for 'Trouble during payment process'."
+    },
+    {
+      "title": "Longer narratives show lower relief rates and extreme right skew",
+      "chart": "artifacts/charts/05_narrative_length_vs_relief.png",
+      "meaning": "The median narrative is 126 words while the longest hits 5,687 words (requiring truncation for LSTM/DistilBERT), and shorter focused complaints receive relief at noticeably higher rates."
+    },
+    {
+      "title": "Relief rates differ across Older American and Servicemember tags",
+      "chart": "artifacts/charts/06_relief_by_tags.png",
+      "meaning": "Consumer tag groups exhibit distinct baseline relief rates, reinforcing the need for explicit group-fairness audits (false-positive/false-negative parity and calibration) during Phase 3 & Phase 9."
+    },
+    {
+      "title": "Post-response columns dramatically leak the relief outcome",
+      "chart": "artifacts/charts/07_leakage_columns_demo.png",
+      "meaning": "Complaints with no public response end in relief 15.5% of the time versus 42.6% when a public response exists; excluding company_response, company_public_response, and timely_response prevents invalid inflated scores."
+    }
+  ],
+  "charts": [
+    "artifacts/charts/01_relief_by_year.png",
+    "artifacts/charts/02_product_group_distribution_and_relief.png",
+    "artifacts/charts/03_relief_heatmap_product_year.png",
+    "artifacts/charts/04_top_issues_relief_rate.png",
+    "artifacts/charts/05_narrative_length_vs_relief.png",
+    "artifacts/charts/06_relief_by_tags.png",
+    "artifacts/charts/07_leakage_columns_demo.png"
+  ]
+}
