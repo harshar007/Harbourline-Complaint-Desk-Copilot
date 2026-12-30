@@ -41,7 +41,7 @@ class Settings(BaseSettings):
     similar_cases_index_dir: str = str(VECTOR_STORES_DIR / "similar_cases")
     embedding_model_name: str = "sentence-transformers/all-MiniLM-L6-v2"
 
-    mlflow_tracking_uri: str = f"file:///{(PROJECT_ROOT / 'mlruns').as_posix()}"
+    mlflow_tracking_uri: str = f"sqlite:///{(PROJECT_ROOT / 'mlruns' / 'mlflow.db').as_posix()}"
     mlflow_experiment_relief: str = "harbourline_relief_prediction"
     mlflow_experiment_classifier: str = "harbourline_complaint_classification"
 

@@ -1,0 +1,289 @@
+{
+  "best_model": "logreg_structured",
+  "model_path": "P:\\Harbourline Complaint Desk Copilot\\artifacts\\models\\relief_prediction\\best_relief_model.joblib",
+  "target_roc_auc": 0.7,
+  "meets_target": true,
+  "train_years": [
+    2021,
+    2022
+  ],
+  "test_year": 2023,
+  "train_rows": 16508,
+  "test_rows": 13492,
+  "cross_year_duplicate_text_rows_in_test": 14,
+  "random_split_diagnostic_auc": 0.8502,
+  "tuned_threshold": 0.35,
+  "risk_bands": {
+    "Low": "< 0.25",
+    "Medium": "0.25 to < 0.50",
+    "High": ">= 0.50"
+  },
+  "feature_count": 407,
+  "roc_chart": "artifacts/charts/08_relief_roc_curves.png",
+  "mlflow_tracking_uri": "sqlite:///P:/Harbourline Complaint Desk Copilot/mlruns/mlflow.db",
+  "mlflow_experiment": "harbourline_relief_prediction",
+  "models": {
+    "logreg_structured": {
+      "val_roc_auc": 0.8519,
+      "tuned_threshold": 0.35,
+      "test_default_05": {
+        "threshold": 0.5,
+        "roc_auc": 0.7302,
+        "pr_auc": 0.6897,
+        "precision": 0.7939,
+        "recall": 0.5223,
+        "f1": 0.6301,
+        "brier_score": 0.1958,
+        "positive_rate_actual": 0.3718,
+        "positive_rate_predicted": 0.2446,
+        "confusion_matrix": {
+          "tn": 7796,
+          "fp": 680,
+          "fn": 2396,
+          "tp": 2620
+        }
+      },
+      "test_tuned": {
+        "threshold": 0.35,
+        "roc_auc": 0.7302,
+        "pr_auc": 0.6897,
+        "precision": 0.6016,
+        "recall": 0.6493,
+        "f1": 0.6245,
+        "brier_score": 0.1958,
+        "positive_rate_actual": 0.3718,
+        "positive_rate_predicted": 0.4013,
+        "confusion_matrix": {
+          "tn": 6319,
+          "fp": 2157,
+          "fn": 1759,
+          "tp": 3257
+        }
+      },
+      "test_no_text_overlap": {
+        "threshold": 0.35,
+        "roc_auc": 0.73,
+        "pr_auc": 0.6894,
+        "precision": 0.6012,
+        "recall": 0.6488,
+        "f1": 0.6241,
+        "brier_score": 0.1958,
+        "positive_rate_actual": 0.3716,
+        "positive_rate_predicted": 0.4009,
+        "confusion_matrix": {
+          "tn": 6315,
+          "fp": 2155,
+          "fn": 1759,
+          "tp": 3249
+        }
+      }
+    },
+    "lightgbm_structured": {
+      "val_roc_auc": 0.852,
+      "tuned_threshold": 0.32,
+      "test_default_05": {
+        "threshold": 0.5,
+        "roc_auc": 0.7141,
+        "pr_auc": 0.6735,
+        "precision": 0.756,
+        "recall": 0.4448,
+        "f1": 0.5601,
+        "brier_score": 0.2019,
+        "positive_rate_actual": 0.3718,
+        "positive_rate_predicted": 0.2187,
+        "confusion_matrix": {
+          "tn": 7756,
+          "fp": 720,
+          "fn": 2785,
+          "tp": 2231
+        }
+      },
+      "test_tuned": {
+        "threshold": 0.32,
+        "roc_auc": 0.7141,
+        "pr_auc": 0.6735,
+        "precision": 0.6071,
+        "recall": 0.6404,
+        "f1": 0.6233,
+        "brier_score": 0.2019,
+        "positive_rate_actual": 0.3718,
+        "positive_rate_predicted": 0.3922,
+        "confusion_matrix": {
+          "tn": 6397,
+          "fp": 2079,
+          "fn": 1804,
+          "tp": 3212
+        }
+      },
+      "test_no_text_overlap": {
+        "threshold": 0.32,
+        "roc_auc": 0.714,
+        "pr_auc": 0.6734,
+        "precision": 0.6071,
+        "recall": 0.6402,
+        "f1": 0.6232,
+        "brier_score": 0.2018,
+        "positive_rate_actual": 0.3716,
+        "positive_rate_predicted": 0.3918,
+        "confusion_matrix": {
+          "tn": 6395,
+          "fp": 2075,
+          "fn": 1802,
+          "tp": 3206
+        }
+      }
+    },
+    "lightgbm_structured_tfidf": {
+      "val_roc_auc": 0.8566,
+      "tuned_threshold": 0.27,
+      "test_default_05": {
+        "threshold": 0.5,
+        "roc_auc": 0.7181,
+        "pr_auc": 0.6941,
+        "precision": 0.7725,
+        "recall": 0.4543,
+        "f1": 0.5722,
+        "brier_score": 0.1969,
+        "positive_rate_actual": 0.3718,
+        "positive_rate_predicted": 0.2186,
+        "confusion_matrix": {
+          "tn": 7805,
+          "fp": 671,
+          "fn": 2737,
+          "tp": 2279
+        }
+      },
+      "test_tuned": {
+        "threshold": 0.27,
+        "roc_auc": 0.7181,
+        "pr_auc": 0.6941,
+        "precision": 0.5939,
+        "recall": 0.6625,
+        "f1": 0.6263,
+        "brier_score": 0.1969,
+        "positive_rate_actual": 0.3718,
+        "positive_rate_predicted": 0.4147,
+        "confusion_matrix": {
+          "tn": 6204,
+          "fp": 2272,
+          "fn": 1693,
+          "tp": 3323
+        }
+      },
+      "test_no_text_overlap": {
+        "threshold": 0.27,
+        "roc_auc": 0.718,
+        "pr_auc": 0.694,
+        "precision": 0.5938,
+        "recall": 0.6623,
+        "f1": 0.6262,
+        "brier_score": 0.1969,
+        "positive_rate_actual": 0.3716,
+        "positive_rate_predicted": 0.4145,
+        "confusion_matrix": {
+          "tn": 6201,
+          "fp": 2269,
+          "fn": 1691,
+          "tp": 3317
+        }
+      }
+    },
+    "xgboost_structured_tfidf": {
+      "val_roc_auc": 0.8588,
+      "tuned_threshold": 0.28,
+      "test_default_05": {
+        "threshold": 0.5,
+        "roc_auc": 0.7241,
+        "pr_auc": 0.7,
+        "precision": 0.7921,
+        "recall": 0.4579,
+        "f1": 0.5803,
+        "brier_score": 0.1947,
+        "positive_rate_actual": 0.3718,
+        "positive_rate_predicted": 0.2149,
+        "confusion_matrix": {
+          "tn": 7873,
+          "fp": 603,
+          "fn": 2719,
+          "tp": 2297
+        }
+      },
+      "test_tuned": {
+        "threshold": 0.28,
+        "roc_auc": 0.7241,
+        "pr_auc": 0.7,
+        "precision": 0.6003,
+        "recall": 0.6661,
+        "f1": 0.6314,
+        "brier_score": 0.1947,
+        "positive_rate_actual": 0.3718,
+        "positive_rate_predicted": 0.4125,
+        "confusion_matrix": {
+          "tn": 6251,
+          "fp": 2225,
+          "fn": 1675,
+          "tp": 3341
+        }
+      },
+      "test_no_text_overlap": {
+        "threshold": 0.28,
+        "roc_auc": 0.724,
+        "pr_auc": 0.6999,
+        "precision": 0.6001,
+        "recall": 0.6659,
+        "f1": 0.6313,
+        "brier_score": 0.1946,
+        "positive_rate_actual": 0.3716,
+        "positive_rate_predicted": 0.4123,
+        "confusion_matrix": {
+          "tn": 6248,
+          "fp": 2222,
+          "fn": 1673,
+          "tp": 3335
+        }
+      }
+    }
+  },
+  "fairness_by_tag": [
+    {
+      "tag": "None",
+      "count": 11943,
+      "actual_relief_rate": 0.3865,
+      "mean_predicted_prob": 0.2954,
+      "predicted_positive_rate": 0.421,
+      "roc_auc": 0.7299,
+      "tpr": 0.6584,
+      "fpr": 0.2715
+    },
+    {
+      "tag": "Older American",
+      "count": 441,
+      "actual_relief_rate": 0.2063,
+      "mean_predicted_prob": 0.2234,
+      "predicted_positive_rate": 0.2358,
+      "roc_auc": 0.7446,
+      "tpr": 0.4725,
+      "fpr": 0.1743
+    },
+    {
+      "tag": "Older American, Servicemember",
+      "count": 123,
+      "actual_relief_rate": 0.2439,
+      "mean_predicted_prob": 0.2352,
+      "predicted_positive_rate": 0.2764,
+      "roc_auc": 0.7645,
+      "tpr": 0.6333,
+      "fpr": 0.1613
+    },
+    {
+      "tag": "Servicemember",
+      "count": 985,
+      "actual_relief_rate": 0.2832,
+      "mean_predicted_prob": 0.2115,
+      "predicted_positive_rate": 0.2518,
+      "roc_auc": 0.746,
+      "tpr": 0.5591,
+      "fpr": 0.1303
+    }
+  ]
+}

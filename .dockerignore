@@ -1,0 +1,25 @@
+# Python & virtualenvs
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Git & editor
+.git/
+.gitignore
+.vscode/
+.idea/
+.DS_Store
+
+# Raw data / caches / secrets (mounted or copied explicitly)
+.env
+*.log
+notebooks/.ipynb_checkpoints/
+HCL_GUVI_Harbourline_Final_Project.pdf

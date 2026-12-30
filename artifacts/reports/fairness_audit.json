@@ -1,0 +1,49 @@
+{
+  "model_name": "logreg_structured",
+  "threshold": 0.35,
+  "test_year": 2023,
+  "test_rows": 13492,
+  "by_tag": [
+    {
+      "tag": "None",
+      "count": 11943,
+      "actual_relief_rate": 0.3865,
+      "mean_predicted_prob": 0.2954,
+      "predicted_positive_rate": 0.421,
+      "roc_auc": 0.7299,
+      "tpr": 0.6584,
+      "fpr": 0.2715
+    },
+    {
+      "tag": "Older American",
+      "count": 441,
+      "actual_relief_rate": 0.2063,
+      "mean_predicted_prob": 0.2234,
+      "predicted_positive_rate": 0.2358,
+      "roc_auc": 0.7446,
+      "tpr": 0.4725,
+      "fpr": 0.1743
+    },
+    {
+      "tag": "Older American, Servicemember",
+      "count": 123,
+      "actual_relief_rate": 0.2439,
+      "mean_predicted_prob": 0.2352,
+      "predicted_positive_rate": 0.2764,
+      "roc_auc": 0.7645,
+      "tpr": 0.6333,
+      "fpr": 0.1613
+    },
+    {
+      "tag": "Servicemember",
+      "count": 985,
+      "actual_relief_rate": 0.2832,
+      "mean_predicted_prob": 0.2115,
+      "predicted_positive_rate": 0.2518,
+      "roc_auc": 0.746,
+      "tpr": 0.5591,
+      "fpr": 0.1303
+    }
+  ],
+  "note": "Audit evaluates parity across Older American, Servicemember, combined, and untagged complaints. Human review is required before prioritizing complaints near risk thresholds."
+}
