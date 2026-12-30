@@ -1,0 +1,9 @@
+# Root Python requirements for Harbourline Complaint Desk Copilot
+# Mirrors backend dependencies plus notebook/EDA tooling.
+-r backend/requirements.txt
+
+# Notebooks & Visualization
+jupyter>=1.0.0
+ipykernel>=6.29.0
+matplotlib>=3.8.0
+seaborn>=0.13.0

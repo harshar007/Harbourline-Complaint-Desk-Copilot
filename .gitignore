@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# Jupyter
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# Data & Local Databases (keep directory placeholders)
+data/raw/*.parquet
+data/raw/*.jsonl
+data/raw/*.csv
+data/processed/*.parquet
+data/processed/*.jsonl
+data/processed/*.csv
+data/databases/*.db
+data/databases/*.sqlite*
+data/vector_stores/regulations/*
+!data/vector_stores/regulations/.gitkeep
+data/vector_stores/similar_cases/*
+!data/vector_stores/similar_cases/.gitkeep
+
+# ML Artifacts & MLflow Runs (keep directory placeholders)
+mlruns/*
+!mlruns/.gitkeep
+artifacts/models/relief_prediction/*
+!artifacts/models/relief_prediction/.gitkeep
+artifacts/models/complaint_classifier/*
+!artifacts/models/complaint_classifier/.gitkeep
+
+# Logs & OS
+*.log
+logs/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
